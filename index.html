@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Examen blanc · Claude Certified Developer – Foundations</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Accueil -->
+  <main id="home" class="screen" hidden>
+    <div class="home-inner">
+      <header class="home-head">
+        <p class="home-kicker">Examens blancs</p>
+        <h1>Claude Certified Developer – Foundations</h1>
+        <p class="home-lead">Choisis un examen. Comme le vrai CCDV-F : 53 questions, choix simples et multiples, 120 minutes. Tu peux revenir sur n'importe quelle question avant de soumettre&nbsp;; les résultats et les explications s'affichent seulement à la fin. Les réponses sont mélangées à chaque tentative.</p>
+        <p class="home-note">Chrono de 120 minutes, non bloquant : il passe en négatif une fois le temps écoulé. Clique dessus pour le mettre en pause. Seuil indicatif&nbsp;: 72&nbsp;% (le vrai examen utilise un score pondéré de 720/1000). Ta progression est gardée dans ce navigateur, même après un rafraîchissement.</p>
+      </header>
+      <ul class="exam-list" id="exam-list"></ul>
+    </div>
+  </main>
+
+  <!-- Examen -->
+  <div id="exam" class="screen exam" hidden>
+    <aside class="sidebar" id="sidebar" aria-label="Navigation des questions">
+      <button class="home-link" id="home-link" type="button">‹ Accueil</button>
+      <p class="exam-name" id="exam-name"></p>
+      <div class="sidebar-head">
+        <span class="sidebar-title">Questions</span>
+        <span class="sidebar-count" id="answered-count"></span>
+      </div>
+      <div class="progress" aria-hidden="true"><div class="progress-bar" id="progress-bar"></div></div>
+      <nav id="qnav"></nav>
+      <div class="legend">
+        <span><i class="dot dot-todo"></i>À faire</span>
+        <span><i class="dot dot-done"></i>Répondue</span>
+        <span><i class="dot dot-current"></i>En cours</span>
+      </div>
+    </aside>
+
+    <section class="main">
+      <header class="topbar">
+        <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Afficher la liste des questions" aria-expanded="false">☰</button>
+        <div class="topbar-pos" id="topbar-pos"></div>
+        <button class="timer" id="timer" type="button" aria-live="off" title="Mettre en pause">
+          <span class="timer-icon" id="timer-icon" aria-hidden="true"></span>
+          <span class="timer-value" id="timer-value">120:00</span>
+          <span class="timer-label" id="timer-label">restant</span>
+        </button>
+      </header>
+
+      <article class="question" id="question">
+        <p class="q-scenario" id="q-scenario"></p>
+        <h2 class="q-number" id="q-number"></h2>
+        <p class="q-situation" id="q-situation"></p>
+        <p class="q-ask" id="q-ask"></p>
+        <p class="q-select" id="q-select" hidden></p>
+        <div class="options" id="options" role="radiogroup"></div>
+      </article>
+
+      <footer class="q-nav">
+        <button class="btn btn-ghost" id="prev">Précédente</button>
+        <span class="kbd-hint">Touches 1 à 5 pour répondre, ← → pour naviguer</span>
+        <button class="btn btn-primary" id="next">Suivante</button>
+        <button class="btn btn-submit" id="submit" hidden>Soumettre l'examen</button>
+      </footer>
+
+      <div class="pause-overlay" id="pause-overlay" hidden>
+        <div class="pause-box">
+          <p class="pause-title">Examen en pause</p>
+          <p class="pause-time" id="pause-time"></p>
+          <button class="btn btn-primary" id="resume">Reprendre</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Résultats -->
+  <main id="results" class="screen results" hidden>
+    <div class="results-inner">
+      <div class="results-top">
+        <button class="btn btn-ghost" id="results-home">‹ Accueil</button>
+        <span class="results-exam" id="results-exam"></span>
+      </div>
+      <section class="score-block">
+        <p class="verdict" id="verdict"></p>
+        <div class="score-main">
+          <span class="score-pct" id="score-pct"></span>
+          <span class="score-raw" id="score-raw"></span>
+        </div>
+        <div class="score-gauge" aria-hidden="true">
+          <div class="score-gauge-fill" id="score-fill"></div>
+          <div class="score-gauge-mark" style="left:72%"><span>72 %</span></div>
+        </div>
+        <dl class="score-facts" id="score-facts"></dl>
+      </section>
+
+      <section class="by-scenario">
+        <h2 id="sections-title">Par domaine</h2>
+        <div id="scenario-scores"></div>
+      </section>
+
+
+      <section class="review">
+        <div class="review-head">
+          <h2>Correction</h2>
+          <div class="filters" role="tablist" id="filters">
+            <button data-filter="all" class="active">Toutes</button>
+            <button data-filter="wrong">Erreurs</button>
+            <button data-filter="blank">Sans réponse</button>
+          </div>
+        </div>
+        <ol class="review-list" id="review-list"></ol>
+      </section>
+
+      <div class="results-actions">
+        <button class="btn btn-ghost" id="results-home-2" onclick="document.getElementById('results-home').click()">Retour à l'accueil</button>
+        <button class="btn btn-primary" id="restart">Recommencer cet examen</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- Confirmation -->
+  <div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-box">
+      <h3 id="modal-title"></h3>
+      <p id="modal-text"></p>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" id="modal-cancel">Revenir à l'examen</button>
+        <button class="btn btn-submit" id="modal-ok">Soumettre</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="data/ccdvf-1.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
