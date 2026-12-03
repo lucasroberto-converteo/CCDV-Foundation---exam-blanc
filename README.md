@@ -5,6 +5,7 @@ Examens blancs pour préparer la certification Claude Certified Developer – Fo
 | Examen | Questions | Organisation | Base |
 |---|---|---|---|
 | Examen 1 · CCDV-F difficile | 53 (dont 9 à réponses multiples) | 8 domaines, répartis selon les poids officiels | Guide d'examen officiel CCDV-F v1.0 et documentation Anthropic (platform.claude.com, code.claude.com, modelcontextprotocol.io) |
+| Examen 2 · Practice guide (non officiel) | 53 (une seule réponse par question) | Ordre d'origine, par blocs de 10 | Guide d'entraînement non officiel « Claude Certified Developer — Foundations » ; explications en anglais reprises telles quelles |
 
 **Lancer l'examen :** https://lucasroberto-converteo.github.io/CCDV-Foundation---exam-blanc/
 
